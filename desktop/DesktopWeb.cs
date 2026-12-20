@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Diagnostics;
 using System.IO;
 using System.Text;
@@ -36,7 +36,8 @@ class Desktop:Form {
   if(rpc==null)return;
   try{rpc.SetPresence(new DiscordRPC.RichPresence{
    Type=DiscordRPC.ActivityType.Playing, Details="Приложение создано 333 Dev.",
-   State="Клонирование страниц",Timestamps=clock
+   State="Клонирование страниц",Timestamps=clock,
+   Assets=new DiscordRPC.Assets{LargeImageKey="https://raw.githubusercontent.com/Glorious-x7/Sloy/main/assets/Olho-v2.png",LargeImageText="Слой"}
   });}catch(Exception){RpcStatus(rpc,"Não foi possível enviar a atividade.");}
  }
  void Connect(){
@@ -46,6 +47,14 @@ class Desktop:Form {
   try{
    var client=new DiscordRPC.DiscordRpcClient(appId);rpc=client;
    client.OnReady+=(a,b)=>RpcStatus(client,"Discord conectado");
+   // DiscordRPC 1.6.1.70 calls StartsWith on a missing small key.
+   // Normalize only the received acknowledgment, never the outgoing activity.
+   client.OnRpcMessage+=(sender,message)=>{
+    var update=message as DiscordRPC.Message.PresenceMessage;
+    if(update==null||update.Presence==null||update.Presence.Assets==null)return;
+    var images=update.Presence.Assets;
+    if(images.LargeImageKey!=null && images.SmallImageKey==null)images.SmallImageKey="0";
+   };
    client.OnPresenceUpdate+=(a,b)=>{
     if(b.Presence!=null && b.Presence.Details=="Приложение создано 333 Dev." && b.Presence.State=="Клонирование страниц")
      RpcStatus(client,"Atividade confirmada pelo Discord");
