@@ -1,0 +1,20 @@
+{
+  "name": "clonador",
+  "version": "1.0.0",
+  "description": "Clona a interface de uma pagina web (HTML + CSS + JS + imagens + fontes) para uso offline",
+  "type": "module",
+  "bin": {
+    "clonador": "./clonador.mjs"
+  },
+  "scripts": {
+    "start": "node clonador.mjs",
+    "test": "node tests/test-auto.mjs && node tests/test-desktop.mjs && node tests/test-retomada.mjs 250"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "puppeteer": "^26.1.0"
+  }
+}

@@ -1,0 +1,84 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;font-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>Слой</title>
+<style>/*SITE*/
+*{box-sizing:border-box}body{--texto:255 255 255;--cartao:17 17 18;--sombra:0 0 0;--sombra-a:1;--bg:#030303;--muted:#a4a4a9;--line:#ffffff19;--panel:#111112;--fg:#fafafa;--soft:#ffffff0d;margin:0;background:var(--bg);color:var(--fg);font:14px inter,Arial,sans-serif;min-height:100vh;transition:background .25s,color .25s;color-scheme:dark}
+body.light{--texto:0 0 0;--cartao:255 255 255;--sombra-a:.13;--bg:#f7f7f8;--muted:#606067;--line:#00000018;--panel:white;--fg:#101011;--soft:#00000009;color-scheme:light}
+.light .spotlight{filter:invert(1);opacity:.38}
+button,input,select{font:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:none;border-radius:100px;background:transparent;padding:10px 15px;transition:.2s}button:hover{background:var(--soft)}button:active{transform:scale(.97)}button:disabled{opacity:.62;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #88a9fe;outline-offset:2px}svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.7}
+nav,.row,.brand,.actions,.field,.dest,.badge{display:flex;align-items:center}nav,.row{justify-content:space-between}nav{position:relative;z-index:1;margin:auto;width:calc(100% - 70px);height:60px;border-radius:40px;backdrop-filter:blur(18px)}.brand{gap:10px;font:800 21px jakarta,"Segoe UI",sans-serif;letter-spacing:-1px;padding-left:7px}.brand svg{width:29px;height:29px;stroke-width:2.2}.actions{gap:4px}.actions button{font-size:13px}.square{padding:10px}.line{height:20px;width:1px;background:var(--line);margin:0 7px}.contrast,.contrast:hover{background:var(--fg);color:var(--bg);font-weight:650}.contrast:hover{box-shadow:0 0 22px rgb(var(--texto)/.22)}
+main{position:relative;width:min(838px,89vw);margin:0 auto;padding:clamp(48px,10.5vh,114px) 0 24px}
+.hero{text-align:center;animation:rise .55s both}
+h1{font:800 clamp(42px,5.65vw,72px)/1.14 jakarta,"Segoe UI",Arial;letter-spacing:-.045em;margin:0 0 14px}
+h1 span{display:inline-block;animation:flip .55s both;transform-origin:50% 80%}h1 b{font-weight:inherit;color:var(--muted)}
+p{color:var(--muted);line-height:1.5;margin:0}.hero p{font-size:15px}
+.field{margin:34px auto 0;padding:7px 7px 7px 21px;gap:14px;background:var(--panel);border:1px solid rgb(var(--texto)/.18);border-radius:100px;box-shadow:0 10px 40px #0001,inset 0 1px #ffffff0a;transition:.25s}
+.field:focus-within{border-color:rgb(var(--texto)/.55);box-shadow:0 0 0 4px var(--soft)}.field>svg{color:var(--muted);width:22px;height:22px}.field input{background:none;border:none;outline:none;flex:1;font-size:16px;min-width:0}.field input::placeholder{color:var(--muted)}#start{padding:16px 24px;position:relative;overflow:hidden}#start:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff91,transparent 60%);transform:translateX(-110%);animation:shine 6s infinite}
+.dest{color:var(--muted);font-size:12px;margin:9px 14px 31px;gap:8px}.dest svg{width:16px}.dest span,#detail{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dest button{color:var(--fg);padding:6px 10px;margin-left:auto}
+section{border-radius:24px;border:1px solid var(--line);background:rgb(var(--cartao)/.80);box-shadow:0 24px 65px -35px #0003;padding:23px 27px 20px;animation:rise .65s both}
+.badge{gap:11px;font:700 18px jakarta,"Segoe UI",sans-serif;letter-spacing:-.5px}.dot{width:9px;height:9px;border-radius:50%;background:#8a8a92;box-shadow:0 0 0 5px var(--soft)}.busy .dot{background:#70e3b0;animation:pulse 1.8s infinite}.finished .dot{background:#70e3b0}.warn .dot{background:#ffba6c}
+#clock{font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px}
+#detail{font-size:13px;margin:6px 0 19px 20px}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px}.metric{min-width:0}.metric .row{font-size:12px;gap:4px;color:var(--muted)}.metric strong{font-size:15px;font-weight:600;color:var(--fg)}.track{height:5px;background:var(--line);margin-top:12px;border-radius:10px;overflow:hidden}.track div{width:0;height:100%;background:var(--fg);border-radius:8px;transition:width .4s}
+footer{display:flex;align-items:center;gap:18px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:24px;padding-top:16px}
+footer b{color:var(--fg);font-weight:550}footer button{font-size:12px;padding:8px 10px;background:var(--soft);color:var(--fg)}#report{margin-left:auto}#report.alert{color:#e69941}
+#info{margin:16px auto;text-align:center;font-size:12px}
+dialog{padding:26px;border-radius:22px;color:var(--fg);background:var(--panel);border:1px solid var(--line);width:min(540px,90vw)}dialog::backdrop{background:#0008;backdrop-filter:blur(8px)}h2{margin:0;font:750 23px jakarta,"Segoe UI",sans-serif;letter-spacing:-.8px}dialog label{display:flex;align-items:center;gap:9px;margin:16px 0}label input{accent-color:var(--fg)}.numbers{display:flex;gap:12px;margin:14px 0}.numbers label{display:block;flex:1;color:var(--muted);font-size:12px}.numbers input{display:block;width:100%;background:var(--soft);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:15px;margin-top:9px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:53vh;overflow:auto;line-height:1.65;font-size:13px}#viewer{width:min(790px,90vw)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}@keyframes flip{from{transform:perspective(300px)rotateX(-70deg);opacity:0}}@keyframes shine{65%{transform:translateX(-110%)}90%,100%{transform:translateX(110%)}}@keyframes pulse{50%{box-shadow:0 0 0 7px #70e3b022}}
+@media(max-height:670px){main{padding-top:38px}.field{margin-top:19px}.dest{margin-bottom:14px}h1{font-size:47px}section{padding:17px 23px}footer{margin-top:17px;padding-top:12px}}
+@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}}
+#discordId{background:var(--soft);border:1px solid var(--line);border-radius:9px;width:100%;padding:11px}#discordState{font-size:12px;margin-top:7px}#settings{max-height:92vh;overflow:auto}.brand{font-family:"Segoe UI",sans-serif;letter-spacing:-.7px;font-weight:700}</style>
+<body class="site">
+<div class="spotlight" aria-hidden="true"><div class="esq"><span></span><span></span><span></span></div><div class="dir"><span></span><span></span><span></span></div></div>
+<nav class="barra pilula"><div class="brand" title="Слой · Sloy"><img src="data:image/png;base64,LOGO_DATA" width="42" height="42" alt="">Слой</div>
+<div class="actions"><button id="logs"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2-6L3 8m0-5v5h5m4-1v5l3 2"/></svg>Registro</button><button id="prefs"><svg viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>Configurações</button><div class="line"></div><button id="theme" class="square" title="Alternar tema" aria-label="Alternar tema"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button></div></nav>
+<main><div class="hero"><h1>Seu site, <b id="word">offline.</b></h1><p>Salve páginas, imagens e estilos em uma pasta no seu computador.</p></div>
+<form id="copy" class="field"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg><input id="url" placeholder="Cole o endereço do site" aria-label="Endereço do site" spellcheck="false" autocomplete="off" required><button id="start" class="contrast"><span id="action">Iniciar cópia</span><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></form>
+<div class="dest"><svg viewBox="0 0 24 24"><path d="M2 19V5h7l2 3h11v11Z"/></svg><span id="folder">Pasta do aplicativo</span><button id="browse">Alterar</button></div>
+<section id="monitor"><div class="row"><div class="badge"><i class="dot"></i><span id="status">Aguardando endereço</span></div><div id="clock"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="time">00:00:00</span></div></div>
+<p id="detail">Cole um link para iniciar ou retomar uma cópia.</p>
+<div class="metrics" id="meters"></div>
+<footer><span><b id="speed">0 MB/s</b></span><span><b id="cache">0</b> reutilizados</span><button id="report">Falhas <b id="faults">0</b></button><button id="open">Abrir pasta <svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></button></footer></section>
+<p id="info"></p></main>
+<dialog id="settings"><form method="dialog"><div class="row"><h2>Configurações</h2><button type="button" class="square" onclick="cancelSettings()">Cancelar</button></div>
+<div class="numbers"><label>Profundidade<input type="number" id="depth" min="0" max="20" required value="2"></label><label>Downloads simultâneos<input type="number" id="jobs" min="1" max="128" required value="64"></label><label>Páginas simultâneas<input type="number" id="pages" min="1" max="32" required value="10"></label></div>
+<label style="justify-content:space-between;margin-top:0">Limite total de páginas<input type="number" min="1" max="9999999" id="maxPages" placeholder="Sem limite" style="background:var(--soft);border:1px solid var(--line);padding:9px;border-radius:9px;width:143px"></label>
+<label><input type="checkbox" id="render">Usar o navegador em todas as páginas</label><label><input type="checkbox" id="refresh">Atualizar o HTML salvo</label><label><input type="checkbox" id="retry">Tentar novamente arquivos com falha</label>
+<hr style="border:none;border-top:1px solid var(--line)"><label><input id="discord" type="checkbox">Discord Rich Presence</label>
+<input id="discordId" aria-label="Application ID do Discord" maxlength="20" inputmode="numeric" placeholder="Application ID público do Discord" pattern="[0-9]{17,20}">
+<p id="discordState">Nenhuma conta necessária no app.</p>
+<p style="font-size:12px">Jogando Слой · Приложение создано 333 Dev. · Клонирование страниц<br>Mostra o tempo de uso, sem URLs ou pastas.</p>
+<button class="contrast" style="width:100%;margin-top:16px;padding:14px">Aplicar configurações</button></form></dialog>
+<dialog id="viewer"><div class="row"><h2 id="title"></h2><button onclick="el('viewer').close()">Fechar</button></div><pre id="content"></pre></dialog>
+<script>
+const el=id=>document.getElementById(id),set=(id,v)=>el(id).textContent=v,send=(cmd,data={})=>window.chrome?.webview?.postMessage(JSON.stringify({cmd,...data})),fmt=n=>n.toLocaleString('pt-BR');
+el('settings').querySelector('form').addEventListener('submit',()=>send('discord',{maxPages:el('maxPages').value,enabled:el('discord').checked,id:el('discordId').value}));
+let busy=false,focused=false,previous,light=false;
+const keys=['depth','jobs','pages','maxPages','render','refresh','retry'],get=()=>Object.fromEntries(keys.map((k,i)=>[k,i<4?el(k).value:el(k).checked])),apply=o=>keys.forEach((k,i)=>{if(k in o)el(k)[i<4?'value':'checked']=o[k]});
+el('prefs').onclick=()=>{previous=get();previous.discord=el('discord').checked;previous.discordId=el('discordId').value;el('settings').showModal()};function cancelSettings(){apply(previous);el('discord').checked=previous.discord;el('discordId').value=previous.discordId;el('settings').close()}el('settings').oncancel=cancelSettings;
+function word(v){el('word').replaceChildren(...[...v].map((c,i)=>{const s=document.createElement('span');s.textContent=c===' '?'\u00a0':c;s.style.animationDelay=i*40+'ms';return s}))}
+word('offline.');
+['Páginas','Arquivos','Links atualizados'].forEach((name,i)=>el('meters').insertAdjacentHTML('beforeend','<div class="metric"><div class="row"><strong>'+name+'</strong><span id="num'+i+'">0 / 0</span></div><div class="track"><div id="bar'+i+'"></div></div></div>'));
+function meter(i,n,t){set('num'+i,fmt(n)+' / '+fmt(t));el('bar'+i).style.width=(t?Math.min(100,n*100/t):0)+'%'}
+function state(v){busy=v;for(const k of ['url','browse','prefs'])el(k).disabled=v;set('action',v?'Parar e salvar':'Iniciar cópia');el('start').disabled=false;el('monitor').className=v?'busy':''}
+function chooseTheme(v){light=v;document.body.classList.toggle('light',v)}
+el('theme').onclick=()=>{chooseTheme(!light);send('theme',{light})}
+for(const k of ['logs','browse','open','report'])el(k).onclick=()=>send(k);
+el('url').oninput=()=>{if(focused&&!busy){focused=false;el('monitor').className='';set('detail','Cópias anteriores serão retomadas automaticamente.');set('info','');set('time','00:00:00');set('faults',0);set('speed','0 MB/s');set('cache',0);el('report').className='';for(let i=0;i<3;i++)meter(i,0,0)}send('url',{url:el('url').value})};
+el('copy').onsubmit=e=>{e.preventDefault();if(busy){el('start').disabled=true;set('status','Salvando progresso');send('stop')}else{send('start',{url:el('url').value,...get()})}};
+window.chrome?.webview?.addEventListener('message',({data:d})=>{
+ if(d.rpc)set('discordState',d.rpc);
+ if(d.init){el('discordId').value=d.appId;el('discord').checked=d.enabled;apply(d);el('url').value=d.url;chooseTheme(d.light)}
+ if(d.folder){set('folder',d.folder);el('folder').title=d.folder;el('open').disabled=!d.exists;el('report').disabled=!d.report;if(!busy&&!focused){set('status',d.valid?'Pronto para começar':'Aguardando endereço');set('action',d.exists?'Retomar cópia':'Iniciar cópia')}}
+ if(d.view){set('title',d.view);set('content',d.text);el('viewer').showModal()}
+ if(d.started){focused=true;state(true);word('em cópia.');set('status','Preparando cópia');set('detail','Verificando arquivos salvos…');set('info','');for(let i=0;i<3;i++)meter(i,0,0);set('faults',0);set('speed','0 MB/s');set('cache',0);set('time','00:00:00')}
+ if(d.elapsed)set('time',d.elapsed);
+ if(d.faults!=null){set('faults',fmt(d.faults));el('report').classList.toggle('alert',!!d.faults)}
+ if(d.phase){set('status',d.phase);set('detail',fmt(d.written)+' arquivos novos · '+fmt(d.speed)+' arquivos/s');meter(0,d.pages,d.pageTotal);meter(1,d.done,d.total);meter(2,d.links,d.linkTotal);set('speed',d.mb+' MB/s');set('cache',fmt(d.reused));set('info','Fila de arquivos · '+d.eta)}
+ if(d.finished){set('status',d.partial?'Cópia parcial salva':d.faults?'Concluído com falhas':'Cópia concluída');set('detail',d.entry||'Nenhuma página salva.');set('info',d.partial?'Use a mesma pasta para continuar.':'')}
+ if(d.end){state(false);set('action','Retomar cópia');word('offline.');el('monitor').className=d.error||Number(el('faults').textContent)?'warn':'finished';if(d.error){set('status','Não foi possível concluir');set('detail',d.error)}}
+ if(d.notice)set('info',d.notice)
+});
+send('ready');
+</script></body></html>

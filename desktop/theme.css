@@ -1,0 +1,2 @@
+.site .spotlight{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% -16%,var(--soft),transparent 65%)}
+.site .barra{background:var(--panel);border:1px solid var(--line);max-width:980px;top:12px;padding:0 14px}
